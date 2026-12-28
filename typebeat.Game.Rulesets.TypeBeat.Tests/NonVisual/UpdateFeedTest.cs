@@ -1,0 +1,33 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
+// See the LICENCE file in the repository root for full licence text.
+
+using NUnit.Framework;
+using typebeat.Game.Updater;
+
+namespace typebeat.Game.Rulesets.TypeBeat.Tests.NonVisual
+{
+    /// <summary>
+    /// Pins the velopack feed URLs the desktop updater checks. These are literals on purpose:
+    /// the point of the test is that a change to either one is a deliberate, visible edit, since
+    /// pointing the updater at the wrong host either breaks updates for everyone or (if it were
+    /// ever aimed at upstream osu releases) turns an installed type!beat into osu!lazer.
+    /// </summary>
+    [TestFixture]
+    public class UpdateFeedTest
+    {
+        /// <summary>
+        /// A stalled download pins the origin first for the rest of the session: the cohort whose sustained
+        /// transfers stall on Cloudflare still gets the manifest through it, so a failed check alone would
+        /// never move them off it.
+        /// </summary>
+        [Test]
+        public void AStalledDownloadPutsTheOriginFirst()
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(UpdateFeed.InCheckOrder(false), Is.EqualTo(new[] { UpdateFeed.PRIMARY_URL, UpdateFeed.FALLBACK_URL }));
+                Assert.That(UpdateFeed.InCheckOrder(true), Is.EqualTo(new[] { UpdateFeed.FALLBACK_URL, UpdateFeed.PRIMARY_URL }));
+            });
+        }
+    }
+}

@@ -1,0 +1,48 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
+// See the LICENCE file in the repository root for full licence text.
+
+using System;
+using System.Net.Http;
+using osu.Framework.IO.Network;
+
+namespace typebeat.Game.Online.API.Requests
+{
+    public class ReplaceBeatmapPackageRequest : APIUploadRequest
+    {
+        protected override string Uri
+        {
+            get
+            {
+                if (API!.Endpoints.BeatmapSubmissionServiceUrl == null)
+                    throw new NotSupportedException("Beatmap submission not supported in this configuration!");
+
+                return $@"{API!.Endpoints.BeatmapSubmissionServiceUrl}/beatmapsets/{BeatmapSetID}";
+            }
+        }
+
+        protected override string Target => throw new NotSupportedException();
+
+        public uint BeatmapSetID { get; }
+
+        /// <inheritdoc cref="PutBeatmapSetRequest.BaseVersionNo"/>
+        public int BaseVersionNo { get; init; }
+
+        private readonly byte[] package;
+
+        public ReplaceBeatmapPackageRequest(uint beatmapSetID, byte[] package)
+        {
+            this.package = package;
+            BeatmapSetID = beatmapSetID;
+        }
+
+        protected override WebRequest CreateWebRequest()
+        {
+            var request = base.CreateWebRequest();
+            request.AddFile(@"beatmapArchive", package);
+            request.Method = HttpMethod.Put;
+            request.AddHeader(PutBeatmapSetRequest.BASE_VERSION_HEADER, $@"{BaseVersionNo}");
+            request.Timeout = 600_000;
+            return request;
+        }
+    }
+}

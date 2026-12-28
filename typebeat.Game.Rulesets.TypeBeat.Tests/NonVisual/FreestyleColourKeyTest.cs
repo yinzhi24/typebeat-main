@@ -1,0 +1,59 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
+// See the LICENCE file in the repository root for full licence text.
+
+using NUnit.Framework;
+using osu.Framework.Graphics;
+using typebeat.Game.Rulesets.TypeBeat.Beatmaps;
+using typebeat.Game.Rulesets.TypeBeat.UI;
+
+namespace typebeat.Game.Rulesets.TypeBeat.Tests.NonVisual
+{
+    /// <summary>
+    /// The mapper-chosen freestyle colour (backlog 384): the stored key's exact reading and writing
+    /// (<see cref="FreestyleColourKey"/>).
+    /// </summary>
+    [TestFixture]
+    public class FreestyleColourKeyTest
+    {
+        private static readonly Colour4 teal = new Colour4((byte)0x12, (byte)0xab, (byte)0xef, (byte)255);
+
+        [TestCase("#12abef")]
+        [TestCase("  #12AbEf  ")]
+        public void ParseReadsSixDigitHexEitherCase(string value)
+            => Assert.That(FreestyleColourKey.Parse(value), Is.EqualTo(teal));
+
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("12abef")]
+        [TestCase("#1ab")]
+        [TestCase("#12abef00")]
+        [TestCase("#12abeg")]
+        [TestCase("# 12abef")]
+        [TestCase("rgb(18,171,239)")]
+        public void ParseRefusesEverythingElse(string? value)
+            => Assert.That(FreestyleColourKey.Parse(value), Is.Null);
+
+        [Test]
+        public void FormatIsLowercaseOpaqueSixDigits()
+        {
+            Assert.That(FreestyleColourKey.Format(teal), Is.EqualTo("#12abef"));
+            Assert.That(FreestyleColourKey.Format(teal.Opacity(0.5f)), Is.EqualTo("#12abef"), "alpha is never stored");
+        }
+
+        [Test]
+        public void NormaliseDropsTheDefaultAndSnapsToTheStoredSpelling()
+        {
+            Assert.That(FreestyleColourKey.Normalise(null), Is.Null);
+            Assert.That(FreestyleColourKey.Normalise((Colour4)TypeBeatStyle.FreestyleChar), Is.Null, "the default is carried as NO key");
+            Assert.That(FreestyleColourKey.Normalise(teal.Opacity(0.25f)), Is.EqualTo(teal), "made opaque");
+
+            // A float colour between two byte values lands on what a reload would produce.
+            var between = new Colour4(0.5f, 0.5f, 0.5f, 1f);
+            Assert.That(FreestyleColourKey.Normalise(between), Is.EqualTo(FreestyleColourKey.Parse(FreestyleColourKey.Format(between))));
+
+            Assert.That(FreestyleColourKey.LineFor(null), Is.Null);
+            Assert.That(FreestyleColourKey.LineFor((Colour4)TypeBeatStyle.FreestyleChar), Is.Null);
+            Assert.That(FreestyleColourKey.LineFor(teal), Is.EqualTo("FreestyleColour: #12abef"));
+        }
+    }
+}
