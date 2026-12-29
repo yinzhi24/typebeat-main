@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <RestoreSuccess Condition=" '$(RestoreSuccess)' == '' ">True</RestoreSuccess>
+    <RestoreTool Condition=" '$(RestoreTool)' == '' ">NuGet</RestoreTool>
+    <ProjectAssetsFile Condition=" '$(ProjectAssetsFile)' == '' ">$(MSBuildThisFileDirectory)project.assets.json</ProjectAssetsFile>
+    <NuGetPackageRoot Condition=" '$(NuGetPackageRoot)' == '' ">$(UserProfile)\.nuget\packages\</NuGetPackageRoot>
+    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\yinzh\.nuget\packages\</NuGetPackageFolders>
+    <NuGetProjectStyle Condition=" '$(NuGetProjectStyle)' == '' ">PackageReference</NuGetProjectStyle>
+    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">7.0.0</NuGetToolVersion>
+  </PropertyGroup>
+  <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <SourceRoot Include="C:\Users\yinzh\.nuget\packages\" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Content Include="$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\AUTHORS" Condition="Exists('$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\AUTHORS')">
+      <NuGetPackageId>Kawazu</NuGetPackageId>
+      <NuGetPackageVersion>1.1.4</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>AUTHORS</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\COPYING" Condition="Exists('$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\COPYING')">
+      <NuGetPackageId>Kawazu</NuGetPackageId>
+      <NuGetPackageVersion>1.1.4</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>COPYING</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\char.bin" Condition="Exists('$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\char.bin')">
+      <NuGetPackageId>Kawazu</NuGetPackageId>
+      <NuGetPackageVersion>1.1.4</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>char.bin</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\matrix.bin" Condition="Exists('$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\matrix.bin')">
+      <NuGetPackageId>Kawazu</NuGetPackageId>
+      <NuGetPackageVersion>1.1.4</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>matrix.bin</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\sys.dic" Condition="Exists('$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\sys.dic')">
+      <NuGetPackageId>Kawazu</NuGetPackageId>
+      <NuGetPackageVersion>1.1.4</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>sys.dic</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\unk.dic" Condition="Exists('$(NuGetPackageRoot)kawazu\1.1.4\contentFiles\any\net5.0\unk.dic')">
+      <NuGetPackageId>Kawazu</NuGetPackageId>
+      <NuGetPackageVersion>1.1.4</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>unk.dic</Link>
+    </Content>
+  </ItemGroup>
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)sixlabors.imagesharp\3.2.0\build\SixLabors.ImageSharp.props" Condition="Exists('$(NuGetPackageRoot)sixlabors.imagesharp\3.2.0\build\SixLabors.ImageSharp.props')" />
+    <Import Project="$(NuGetPackageRoot)sentry\6.11.0\buildTransitive\Sentry.props" Condition="Exists('$(NuGetPackageRoot)sentry\6.11.0\buildTransitive\Sentry.props')" />
+    <Import Project="$(NuGetPackageRoot)microsoft.codeanalysis.bannedapianalyzers\3.3.4\buildTransitive\Microsoft.CodeAnalysis.BannedApiAnalyzers.props" Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.bannedapianalyzers\3.3.4\buildTransitive\Microsoft.CodeAnalysis.BannedApiAnalyzers.props')" />
+    <Import Project="$(NuGetPackageRoot)libnmecab.ipadicbin\0.10.0\build\LibNMeCab.IpaDicBin.props" Condition="Exists('$(NuGetPackageRoot)libnmecab.ipadicbin\0.10.0\build\LibNMeCab.IpaDicBin.props')" />
+  </ImportGroup>
+  <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <PkgSentry Condition=" '$(PkgSentry)' == '' ">C:\Users\yinzh\.nuget\packages\sentry\6.11.0</PkgSentry>
+    <PkgMicrosoft_CodeAnalysis_BannedApiAnalyzers Condition=" '$(PkgMicrosoft_CodeAnalysis_BannedApiAnalyzers)' == '' ">C:\Users\yinzh\.nuget\packages\microsoft.codeanalysis.bannedapianalyzers\3.3.4</PkgMicrosoft_CodeAnalysis_BannedApiAnalyzers>
+  </PropertyGroup>
+</Project>
